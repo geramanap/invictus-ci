@@ -1,0 +1,27 @@
+[
+ {
+  "rule": "QG-1 Все тесты пройдены (0 упавших)",
+  "value": "0 упало из 35",
+  "passed": true
+ },
+ {
+  "rule": "QG-2 Покрытие кода не ниже 80%",
+  "value": "98.7%",
+  "passed": true
+ },
+ {
+  "rule": "QG-3 Замечаний flake8: 0",
+  "value": "0",
+  "passed": true
+ },
+ {
+  "rule": "QG-4 Замечаний bandit уровня Medium/High: 0",
+  "value": "0",
+  "passed": true
+ },
+ {
+  "rule": "QG-5 Не менее 30 тестов",
+  "value": "35",
+  "passed": true
+ }
+]

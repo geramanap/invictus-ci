@@ -1,0 +1,48 @@
+
+=== Stage: Git ===
+  коммит ecb89ea: Исправить замечания flake8 (длинные строки) после остановки Quality Gate
+
+=== Stage: Build ===
+  зависимости установлены, код скомпилирован, собран dist/invictus-1.0.0-ecb89ea.zip
+
+=== Stage: Test ===
+  _______________ coverage: platform linux, python 3.13.18-final-0 _______________
+  
+  Name                     Stmts   Miss  Cover   Missing
+  ------------------------------------------------------
+  invictus/__init__.py         1      0   100%
+  invictus/app.py             30      1    97%   45
+  invictus/booking.py         25      0   100%
+  invictus/pricing.py         15      0   100%
+  invictus/validators.py       8      0   100%
+  ------------------------------------------------------
+  TOTAL                       79      1    99%
+  Coverage HTML written to dir reports/htmlcov
+  Coverage XML written to file reports/coverage.xml
+  35 passed in 0.17s
+
+=== Stage: Analysis ===
+  flake8: замечаний нет
+  bandit: отчёт reports/bandit.json
+
+=== Stage: Quality Gate ===
+  PASS  QG-1 Все тесты пройдены (0 упавших): 0 упало из 35
+  PASS  QG-2 Покрытие кода не ниже 80%: 98.7%
+  PASS  QG-3 Замечаний flake8: 0: 0
+  PASS  QG-4 Замечаний bandit уровня Medium/High: 0: 0
+  PASS  QG-5 Не менее 30 тестов: 35
+QUALITY GATE: PASSED
+
+=== Stage: Deploy ===
+  файлы скопированы в deploy/staging/release-ecb89ea
+  health check: HTTP 200 {"status":"ok","version":"1.0.0"}
+DEPLOY: OK
+
+=== Pipeline summary ===
+  Git           PASSED   0.0s
+  Build         PASSED   0.5s
+  Test          PASSED   0.4s
+  Analysis      PASSED   0.3s
+  Quality Gate  PASSED   0.0s
+  Deploy        PASSED   0.3s
+[Invictus CI] УСПЕХ: конвейер для коммита ecb89ea прошёл все этапы.

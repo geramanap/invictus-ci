@@ -1,0 +1,37 @@
+{
+ "commit": "0f8fb10",
+ "status": "success",
+ "failed_stage": null,
+ "stages": [
+  {
+   "stage": "Git",
+   "status": "PASSED",
+   "seconds": 0.0
+  },
+  {
+   "stage": "Build",
+   "status": "PASSED",
+   "seconds": 0.5
+  },
+  {
+   "stage": "Test",
+   "status": "PASSED",
+   "seconds": 0.5
+  },
+  {
+   "stage": "Analysis",
+   "status": "PASSED",
+   "seconds": 0.2
+  },
+  {
+   "stage": "Quality Gate",
+   "status": "PASSED",
+   "seconds": 0.0
+  },
+  {
+   "stage": "Deploy",
+   "status": "PASSED",
+   "seconds": 0.3
+  }
+ ]
+}

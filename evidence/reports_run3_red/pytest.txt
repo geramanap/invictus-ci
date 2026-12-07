@@ -1,0 +1,27 @@
+................F..................                                      [100%]
+=================================== FAILURES ===================================
+____________________ test_promo_welcome10_gives_ten_percent ____________________
+
+    def test_promo_welcome10_gives_ten_percent():
+>       assert apply_promo(20000, "WELCOME10") == 19000
+E       AssertionError: assert 18000 == 19000
+E        +  where 18000 = apply_promo(20000, 'WELCOME10')
+
+tests/test_pricing.py:19: AssertionError
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                     Stmts   Miss  Cover   Missing
+------------------------------------------------------
+invictus/__init__.py         1      0   100%
+invictus/app.py             30      1    97%   45
+invictus/booking.py         25      0   100%
+invictus/pricing.py         15      0   100%
+invictus/validators.py       8      0   100%
+------------------------------------------------------
+TOTAL                       79      1    99%
+Coverage HTML written to dir reports/htmlcov
+Coverage XML written to file reports/coverage.xml
+=========================== short test summary info ============================
+FAILED tests/test_pricing.py::test_promo_welcome10_gives_ten_percent - Assert...
+1 failed, 34 passed in 0.18s
