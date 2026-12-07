@@ -16,7 +16,7 @@ def test_promo_none_keeps_price():
 
 
 def test_promo_welcome10_gives_ten_percent():
-    assert apply_promo(20000, "WELCOME10") == 19000
+    assert apply_promo(20000, "WELCOME10") == 18000
 
 
 def test_promo_unknown_raises():
