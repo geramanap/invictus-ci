@@ -58,6 +58,16 @@ jobs:
       - name: Установка зависимостей
         run: pip install -r requirements-dev.txt
 
+      - name: Проверка окружения и импортов
+        run: |
+          python --version
+          python -m pip list
+          python -c "import invictus; print(invictus.__file__)"
+          python -c "import invictus.app; print('Импорт app OK')"
+          python -c "import invictus.booking; print('Импорт booking OK')"
+          python -c "import invictus.pricing; print('Импорт pricing OK')"
+          python -c "import invictus.validators; print('Импорт validators OK')"
+
       - name: Модульные тесты и покрытие
         run: |
           mkdir -p reports
