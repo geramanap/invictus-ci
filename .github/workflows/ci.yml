@@ -68,10 +68,11 @@ jobs:
           python -c "import invictus.pricing; print('Импорт pricing OK')"
           python -c "import invictus.validators; print('Импорт validators OK')"
 
+
       - name: Модульные тесты и покрытие
         run: |
           mkdir -p reports
-          pytest --junitxml=reports/junit.xml --cov=invictus \
+          python -m pytest --junitxml=reports/junit.xml --cov=invictus \
             --cov-report=xml:reports/coverage.xml \
             --cov-report=html:reports/htmlcov \
             --cov-report=term-missing
