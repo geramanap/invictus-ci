@@ -1,3 +1,4 @@
+
 name: Invictus CI/CD
 
 on:
@@ -11,17 +12,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
+
       - name: Установка зависимостей
         run: pip install -r requirements-dev.txt
+
+      - name: Проверка окружения и импортов
+        run: |
+          python --version
+          python -m pip --version
+          python -m pip list
+          python -c "import invictus; print(invictus.__file__)"
+          python -c "import invictus.app; print('Импорт app OK')"
+          python -c "import invictus.booking; print('Импорт booking OK')"
+          python -c "import invictus.pricing; print('Импорт pricing OK')"
+          python -c "import invictus.validators; print('Импорт validators OK')"
+
       - name: Сборка (компиляция и архив)
         run: |
           python -m compileall -q invictus
           mkdir -p dist
           zip -r dist/invictus-${{ github.sha }}.zip invictus requirements.txt -x "*/__pycache__/*"
+
       - uses: actions/upload-artifact@v4
         with:
           name: build-package
@@ -33,16 +49,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -r requirements-dev.txt
+
+      - name: Установка зависимостей
+        run: pip install -r requirements-dev.txt
+
       - name: Модульные тесты и покрытие
         run: |
           mkdir -p reports
           pytest --junitxml=reports/junit.xml --cov=invictus \
-            --cov-report=xml:reports/coverage.xml --cov-report=html:reports/htmlcov --cov-report=term-missing
+            --cov-report=xml:reports/coverage.xml \
+            --cov-report=html:reports/htmlcov \
+            --cov-report=term-missing
+
       - name: Сохранить отчёты тестирования
         if: always()
         uses: actions/upload-artifact@v4
@@ -56,16 +79,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -r requirements-dev.txt
+
+      - name: Установка зависимостей
+        run: pip install -r requirements-dev.txt
+
       - name: Статический анализ (flake8, bandit)
         run: |
           mkdir -p reports
           flake8 . > reports/flake8.txt || true
           bandit -q -r invictus -f json -o reports/bandit.json || true
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -78,17 +106,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
       - uses: actions/download-artifact@v4
         with:
           name: test-reports
           path: reports
+
       - uses: actions/download-artifact@v4
         with:
           name: analysis-reports
           path: reports
+
       - name: Проверка критериев качества
         run: python ci/quality_gate.py
 
@@ -99,11 +131,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -r requirements.txt
+
+      - name: Установка зависимостей
+        run: pip install -r requirements.txt
+
       - name: Развёртывание в staging и health check
         run: python ci/deploy.py
         env:
@@ -116,6 +152,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Сообщение о результате
         run: |
           if [ "${{ contains(needs.*.result, 'failure') }}" = "true" ]; then
